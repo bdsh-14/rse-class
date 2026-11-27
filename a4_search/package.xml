@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>a4_search</name>
+  <version>0.0.0</version>
+  <description>A4 waypoint search starter</description>
+  <maintainer email="dfseifer@unr.edu">RSE course staff</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>apriltag_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

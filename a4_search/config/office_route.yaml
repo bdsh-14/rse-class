@@ -1,0 +1,7 @@
+# Example from the 9-0 coordinator; verify clearance and visibility in your world.
+# This is route data, not a ROS parameter file. A client may load and send it.
+frame_id: map
+waypoints:
+  - {name: conference, x: 0.0, y: 2.6, yaw: 0.0}
+  - {name: east_office, x: 8.2, y: -2.7, yaw: 0.0}
+  - {name: west_hall, x: -8.4, y: 0.0, yaw: 0.0}
