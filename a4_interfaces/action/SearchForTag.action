@@ -1,0 +1,14 @@
+# Goal
+geometry_msgs/PoseStamped[] waypoints
+
+---
+# Result
+bool found
+int32 tag_id
+geometry_msgs/PointStamped tag_location
+string message
+
+---
+# Feedback
+int32 current_waypoint_index
+string phase

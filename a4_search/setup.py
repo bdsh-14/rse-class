@@ -16,5 +16,8 @@ setup(
     maintainer_email='dave@unr.edu',
     description='A4 waypoint search starter',
     license='Apache-2.0',
-    entry_points={'console_scripts': []},  # Add your node executables here.
+    entry_points={'console_scripts': [
+        'search_coordinator = a4_search.search_coordinator:main',
+        'office_waypoint_coordinator = a4_search.office_waypoint_coordinator:main',
+    ]},  # Add your node executables here.
 )

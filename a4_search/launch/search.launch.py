@@ -1,15 +1,31 @@
 """Launch your A4 nodes after the classroom office stack is running."""
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, LogInfo
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
 
 
 def generate_launch_description():
+    use_sim_time = LaunchConfiguration('use_sim_time')
+
     return LaunchDescription([
-        DeclareLaunchArgument('use_sim_time', default_value='true'),
-        # Add a launch_ros.actions.Node for your coordinator once installed.
-        # Pass parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}].
-        # Add any separate detection/marker nodes you write. Do not start
-        # a second Nav2 stack or a second detector if already running.
-        LogInfo(msg='A4 starter: add your nodes in search.launch.py.'),
+        DeclareLaunchArgument(
+            'use_sim_time',
+            default_value='true',
+            description='Use simulation (Gazebo) clock'),
+
+        Node(
+            package='a4_search',
+            executable='search_coordinator',          # ← use the name that appears in ros2 pkg executables
+            name='search_coordinator',
+            output='screen',
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'dwell_duration': 4.0,
+                'scan_angular_z': 0.35,
+                'detection_topic': '/fiducial_pose/camera',
+                'max_detection_age': 0.8,
+            }],
+        ),
     ])
