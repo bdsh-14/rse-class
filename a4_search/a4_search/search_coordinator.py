@@ -9,7 +9,7 @@ the robot is driving or scanning.
 
 from enum import Enum, auto
 from typing import Optional, List
-import asyncio
+import time
 
 import rclpy
 from rclpy.action import ActionServer, ActionClient, CancelResponse, GoalResponse
@@ -485,8 +485,14 @@ class SearchCoordinator(Node):
     # Helpers
     # ------------------------------------------------------------------
     async def _sleep(self, seconds: float):
-        """Yield control so other callbacks (detections, Nav2 results) can run."""
-        await asyncio.sleep(seconds)
+        """Pause this execute callback while other callbacks keep running.
+
+        rclpy's executor drives coroutines itself; there is no asyncio event
+        loop, so asyncio.sleep() raises "no running event loop". Blocking is
+        fine here: MultiThreadedExecutor + ReentrantCallbackGroup run
+        detections, Nav2 results and timers on other threads meanwhile.
+        """
+        time.sleep(seconds)
 
 
 def main(args=None):

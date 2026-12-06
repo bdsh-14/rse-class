@@ -22,7 +22,14 @@ def generate_launch_description():
             executable='apriltag_node',
             name='apriltag',
             condition=IfCondition(LaunchConfiguration('start_detector')),
-            parameters=[{'family': '36h11', 'size': 0.20, 'use_sim_time': True}],
+            parameters=[{
+                'family': '36h11',
+                'size': 0.24,
+                'tag.ids': [0],
+                'tag.frames': ['tag_0'],
+                'tag.sizes': [0.24],
+                'use_sim_time': True,
+            }],
             remappings=[
                 ('image_rect', '/camera/image_raw'),
                 ('camera_info', '/camera/camera_info'),
