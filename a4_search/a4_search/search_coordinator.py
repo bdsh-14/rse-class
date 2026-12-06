@@ -9,6 +9,7 @@ the robot is driving or scanning.
 
 from enum import Enum, auto
 from typing import Optional, List
+import threading
 import time
 
 import rclpy
@@ -18,7 +19,7 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.duration import Duration
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy
 from rclpy.time import Time
 
 from geometry_msgs.msg import PoseStamped, PointStamped, Twist
@@ -73,10 +74,13 @@ class SearchCoordinator(Node):
         self.search_id = 0                    # increments every new goal; guards late callbacks
         self.active_goal_handle: Optional[ServerGoalHandle] = None
         self.nav_goal_handle = None
+        self._nav_goal_pending = False        # sent to Nav2, not yet accepted/rejected
+        self._visited: set = set()            # waypoint indices reached and scanned
         self.dwell_deadline: Optional[Time] = None
         self.found_tag_id: Optional[int] = None
         self.found_location: Optional[PointStamped] = None
         self._pending_result = None           # set when we decide the outcome
+        self._decide_lock = threading.Lock()  # one decision per search (callbacks are reentrant)
 
         # --- TF ---
         self.tf_buffer = Buffer(node=self)
@@ -85,9 +89,12 @@ class SearchCoordinator(Node):
         # --- Publishers ---
         self.cmd_vel_pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.tag_pose_pub = self.create_publisher(PoseStamped, '/a4/tag_pose', 10)
-        self.tag_marker_pub = self.create_publisher(Marker, '/a4/tag_marker', 10)
+        # Markers are latched so RViz shows the final state even if the
+        # display is added after the search ends.
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.tag_marker_pub = self.create_publisher(Marker, '/a4/tag_marker', latched)
         self.waypoint_markers_pub = self.create_publisher(
-            MarkerArray, '/a4/waypoint_markers', 10)
+            MarkerArray, '/a4/waypoint_markers', latched)
 
         # --- Subscriptions ---
         self.detection_sub = self.create_subscription(
@@ -153,10 +160,12 @@ class SearchCoordinator(Node):
         self.found_tag_id = None
         self.found_location = None
         self._pending_result = None
+        self._visited = set()
         self.phase = Phase.IDLE
 
         self.get_logger().info(
             f'Search {my_id} started with {len(self.waypoints)} waypoints')
+        self._clear_waypoint_markers()       # drop markers from a previous search
         self._publish_waypoint_markers()
 
         # Kick off first waypoint
@@ -166,18 +175,28 @@ class SearchCoordinator(Node):
         while rclpy.ok() and self.search_id == my_id:
             if goal_handle.is_cancel_requested:
                 await self._cleanup_motion(my_id)
+                await self._wait_for_child_goal()
                 self.phase = Phase.CANCELED
                 goal_handle.canceled()
                 result = SearchForTag.Result()
                 result.found = False
                 result.message = 'Canceled by client'
-                self._clear_waypoint_markers()
+                self._publish_waypoint_markers()
                 return result
 
             if self._pending_result is not None:
                 result = self._pending_result
                 self._pending_result = None
-                self._clear_waypoint_markers()
+                # Do not report success until the child Nav2 goal has
+                # actually ended (canceled), so no motion outlives the search.
+                await self._wait_for_child_goal()
+                self._publish_zero_cmd()
+                if result.found:
+                    self.phase = Phase.COMPLETE
+                self._publish_waypoint_markers()
+                self.get_logger().info(
+                    f'Search {my_id} result: found={result.found} '
+                    f'tag_id={result.tag_id} message="{result.message}"')
                 if result.found:
                     goal_handle.succeed()
                 else:
@@ -237,6 +256,7 @@ class SearchCoordinator(Node):
             f'Sending Nav2 goal for waypoint {self.index}: '
             f'({wp.pose.position.x:.2f}, {wp.pose.position.y:.2f})')
 
+        self._nav_goal_pending = True
         send_future = self.nav_client.send_goal_async(
             goal_msg,
             feedback_callback=lambda fb: self._on_nav_feedback(fb, search_id))
@@ -244,11 +264,12 @@ class SearchCoordinator(Node):
             lambda f: self._on_nav_goal_response(f, search_id))
 
     def _on_nav_goal_response(self, future, search_id: int):
-        if search_id != self.search_id:
-            return
         try:
             goal_handle = future.result()
         except Exception as e:
+            if search_id != self.search_id:
+                return
+            self._nav_goal_pending = False
             self.get_logger().error(f'Nav2 send_goal failed: {e}')
             self.phase = Phase.FAILED
             result = SearchForTag.Result()
@@ -257,7 +278,31 @@ class SearchCoordinator(Node):
             self._pending_result = result
             return
 
+        # Race guard: the tag may have been seen (or the client may have
+        # canceled, or a newer search started) between send_goal_async() and
+        # this acknowledgement. At that point nav_goal_handle was still None,
+        # so nothing could be canceled. Cancel the now-known goal immediately
+        # instead of letting the robot drive to a waypoint nobody wants.
+        stale = (search_id != self.search_id or self.phase != Phase.NAVIGATING)
+        if goal_handle.accepted and stale:
+            self.get_logger().info(
+                'Nav2 acknowledged a goal after the search was decided '
+                f'(phase={self.phase.value}); canceling it immediately')
+            goal_handle.cancel_goal_async()
+            if search_id == self.search_id:
+                # Track it so the result waits for the cancel to finish.
+                self.nav_goal_handle = goal_handle
+                self._nav_goal_pending = False
+                goal_handle.get_result_async().add_done_callback(
+                    lambda f: self._on_nav_result(f, search_id))
+            return
+        if search_id != self.search_id:
+            return
+        self._nav_goal_pending = False
+
         if not goal_handle.accepted:
+            if self.phase != Phase.NAVIGATING:
+                return  # search already decided; a rejection changes nothing
             self.get_logger().error(f'Nav2 rejected waypoint {self.index}')
             self.phase = Phase.FAILED
             result = SearchForTag.Result()
@@ -266,6 +311,7 @@ class SearchCoordinator(Node):
             self._pending_result = result
             return
 
+        self.get_logger().info(f'Nav2 accepted goal for waypoint {self.index}')
         self.nav_goal_handle = goal_handle
         result_future = goal_handle.get_result_async()
         result_future.add_done_callback(
@@ -275,14 +321,26 @@ class SearchCoordinator(Node):
         # optional: could log distance_remaining
         pass
 
+    _STATUS = {2: 'EXECUTING', 3: 'CANCELING', 4: 'SUCCEEDED',
+               5: 'CANCELED', 6: 'ABORTED'}
+
     def _on_nav_result(self, future, search_id: int):
         if search_id != self.search_id:
-            return
+            return  # result belongs to an older search: never restart motion
         self.nav_goal_handle = None
 
-        # If we already decided the search outcome (tag found / cancel), ignore
+        # If we already decided the search outcome (tag found / cancel), a late
+        # Nav2 result must not start a scan or advance to the next waypoint.
         if self._pending_result is not None or self.phase in (
                 Phase.COMPLETE, Phase.FAILED, Phase.CANCELED, Phase.STOPPING):
+            try:
+                status = future.result().status
+            except Exception:
+                status = -1
+            self.get_logger().info(
+                f'Child Nav2 goal (waypoint {self.index}) ended with status '
+                f'{self._STATUS.get(status, status)} after the search was '
+                f'decided; ignoring it (phase={self.phase.value})')
             return
 
         try:
@@ -332,11 +390,18 @@ class SearchCoordinator(Node):
             return
 
         # Dwell finished
-        self._scan_timer.cancel()
-        self._publish_zero_cmd()
-        self.get_logger().info(f'Scan at waypoint {self.index} finished')
-        self.index += 1
-        self._send_next_nav_goal(self.search_id)
+        with self._decide_lock:
+            if self.phase != Phase.SCANNING:
+                return  # a detection decided the search during this tick
+            self._scan_timer.cancel()
+            self._publish_zero_cmd()
+            self._visited.add(self.index)
+            self.get_logger().info(
+                f'Scan at waypoint {self.index} finished '
+                f'({self.dwell_duration:.1f}s at {self.scan_angular_z:.2f} rad/s), '
+                'no tag; advancing')
+            self.index += 1
+            self._send_next_nav_goal(self.search_id)
 
     def _publish_zero_cmd(self):
         self.cmd_vel_pub.publish(Twist())
@@ -372,8 +437,20 @@ class SearchCoordinator(Node):
             # Still accept any detection; ID 0 is fine if we cannot parse
             tag_id = 0
 
+        with self._decide_lock:
+            # Re-check under the lock: another detection or the scan timer may
+            # have decided the search while we were transforming.
+            if self.phase not in (Phase.NAVIGATING, Phase.SCANNING) or \
+                    self._pending_result is not None:
+                return
+            found_during = self.phase
+            self.phase = Phase.STOPPING
+
         self.get_logger().info(
-            f'Valid tag observation (id={tag_id}) during {self.phase.value}')
+            f'Valid tag observation (id={tag_id}, age={age:.2f}s) during '
+            f'{found_during.value} at waypoint {self.index}; map position '
+            f'({map_pose.pose.position.x:.2f}, {map_pose.pose.position.y:.2f}, '
+            f'{map_pose.pose.position.z:.2f})')
 
         # Record and stop motion
         self.found_tag_id = tag_id
@@ -400,17 +477,20 @@ class SearchCoordinator(Node):
         return None
 
     def _stop_and_finish_found(self):
-        my_id = self.search_id
         self.phase = Phase.STOPPING
         self._scan_timer.cancel()
         self._publish_zero_cmd()
+        self.get_logger().info('Published zero /cmd_vel after discovery')
 
-        # Cancel active Nav2 goal if any
+        # Cancel active Nav2 goal if any. If the goal was sent but not yet
+        # acknowledged, _on_nav_goal_response cancels it when the ack arrives.
         if self.nav_goal_handle is not None:
-            self.get_logger().info('Canceling active Nav2 goal after discovery')
-            cancel_future = self.nav_goal_handle.cancel_goal_async()
-            # We do not block here; the result callback is guarded by search_id
-            # and by _pending_result
+            self.get_logger().info(
+                f'Canceling active Nav2 goal (waypoint {self.index}) after discovery')
+            self.nav_goal_handle.cancel_goal_async()
+        elif self._nav_goal_pending:
+            self.get_logger().info(
+                'Nav2 goal not yet acknowledged; it will be canceled on acceptance')
 
         result = SearchForTag.Result()
         result.found = True
@@ -423,14 +503,14 @@ class SearchCoordinator(Node):
     async def _cleanup_motion(self, search_id: int):
         self._scan_timer.cancel()
         self._publish_zero_cmd()
+        self.phase = Phase.STOPPING           # set first: late acks/results are ignored
         if self.nav_goal_handle is not None and search_id == self.search_id:
             try:
                 cancel_future = self.nav_goal_handle.cancel_goal_async()
                 await cancel_future
             except Exception as e:
                 self.get_logger().warn(f'Nav2 cancel error: {e}')
-            self.nav_goal_handle = None
-        self.phase = Phase.STOPPING
+            # nav_goal_handle is cleared by _on_nav_result once the goal ends
 
     # ------------------------------------------------------------------
     # Visualization
@@ -448,10 +528,14 @@ class SearchCoordinator(Node):
             m.action = Marker.ADD
             m.pose = wp.pose
             m.scale.x = m.scale.y = m.scale.z = 0.25
-            if i == self.index and self.phase in (Phase.NAVIGATING, Phase.SCANNING):
-                m.color = ColorRGBA(r=1.0, g=0.55, b=0.0, a=1.0)  # orange
+            if i == self.index and self.phase == Phase.NAVIGATING:
+                m.color = ColorRGBA(r=1.0, g=0.55, b=0.0, a=1.0)  # orange: driving to it
+            elif i == self.index and self.phase == Phase.SCANNING:
+                m.color = ColorRGBA(r=1.0, g=1.0, b=0.0, a=1.0)   # yellow: scanning here
+            elif i in self._visited:
+                m.color = ColorRGBA(r=0.4, g=0.4, b=0.4, a=0.9)   # gray: reached + scanned
             else:
-                m.color = ColorRGBA(r=1.0, g=1.0, b=1.0, a=0.8)   # white
+                m.color = ColorRGBA(r=1.0, g=1.0, b=1.0, a=0.8)   # white: not reached
             m.lifetime = Duration(seconds=0).to_msg()
             ma.markers.append(m)
         self.waypoint_markers_pub.publish(ma)
@@ -484,6 +568,16 @@ class SearchCoordinator(Node):
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+    async def _wait_for_child_goal(self):
+        """Wait (bounded by cancel_timeout) until no Nav2 goal is active or pending."""
+        deadline = time.monotonic() + self.cancel_timeout
+        while (self.nav_goal_handle is not None or self._nav_goal_pending) \
+                and time.monotonic() < deadline:
+            await self._sleep(0.1)
+        if self.nav_goal_handle is not None or self._nav_goal_pending:
+            self.get_logger().warn(
+                f'Child Nav2 goal still active after {self.cancel_timeout:.1f}s')
+
     async def _sleep(self, seconds: float):
         """Pause this execute callback while other callbacks keep running.
 
