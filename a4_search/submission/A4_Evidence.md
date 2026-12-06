@@ -352,9 +352,12 @@ Action servers: 1
     /bt_navigator
 ```
 
-**RViz:** `evidence/found/rviz.png` shows the green tag marker at the wall,
+**RViz:** This screnshot shows the green tag marker at the wall,
 waypoint 0 gray (reached and scanned), waypoint 1 white (the search ended
 while driving to it), and waypoint 2 white (not reached).
+
+<img width="1633" height="1251" alt="image" src="https://github.com/user-attachments/assets/4fa93d66-9095-4efd-9e3d-921bf6817a94" />
+
 
 ### Route-exhausted run — `evidence/exhausted/`
 
