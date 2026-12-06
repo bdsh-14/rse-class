@@ -20,7 +20,6 @@ setup(
     license='Apache-2.0',
     entry_points={'console_scripts': [
         'search_coordinator = a4_search.search_coordinator:main',
-        'office_waypoint_coordinator = a4_search.office_waypoint_coordinator:main',
         'route_goal = a4_search.route_goal:main',
     ]},  # Add your node executables here.
 )

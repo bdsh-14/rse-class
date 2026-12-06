@@ -1,0 +1,326 @@
+[  160.380] LOG     Search 2 started with 2 waypoints
+[  160.383] LOG     Sending Nav2 goal for waypoint 0: (-4.50, 0.00)
+[  160.383] NAV2    navigate_to_pose goal 9ef1c9e2: SUCCEEDED
+[  160.383] NAV2    navigate_to_pose goal 8e7d81cb: SUCCEEDED
+[  160.383] NAV2    navigate_to_pose goal eaa6d40d: SUCCEEDED
+[  160.383] NAV2    navigate_to_pose goal 19ee3acf: SUCCEEDED
+[  160.383] NAV2    navigate_to_pose goal 7c29b8dd: SUCCEEDED
+[  160.383] NAV2    navigate_to_pose goal 1760b5d0: EXECUTING
+[  160.384] LOG     Nav2 accepted goal for waypoint 0
+[  160.407] CMD     linear.x=+0.426 angular.z=-0.362 
+[  160.474] CMD     linear.x=+0.450 angular.z=-0.362 
+[  160.541] CMD     linear.x=+0.426 angular.z=-0.362 
+[  160.607] CMD     linear.x=+0.450 angular.z=-0.362 
+[  160.674] CMD     linear.x=+0.450 angular.z=-0.259 
+[  160.874] CMD        ... previous command repeated x3
+[  160.874] CMD     linear.x=+0.450 angular.z=-0.362 
+[  160.940] CMD     linear.x=+0.450 angular.z=-0.259 
+[  161.007] CMD     linear.x=+0.426 angular.z=-0.259 
+[  161.140] CMD        ... previous command repeated x2
+[  161.140] CMD     linear.x=+0.426 angular.z=-0.362 
+[  161.207] CMD     linear.x=+0.403 angular.z=-0.362 
+[  161.274] CMD     linear.x=+0.379 angular.z=-0.259 
+[  161.341] CMD     linear.x=+0.450 angular.z=-0.155 
+[  161.407] CMD     linear.x=+0.450 angular.z=-0.259 
+[  161.474] CMD     linear.x=+0.450 angular.z=-0.052 
+[  161.607] CMD        ... previous command repeated x2
+[  161.607] CMD     linear.x=+0.426 angular.z=-0.052 
+[  161.674] CMD     linear.x=+0.403 angular.z=-0.052 
+[  161.741] CMD     linear.x=+0.332 angular.z=-0.155 
+[  161.807] CMD     linear.x=+0.355 angular.z=-0.052 
+[  161.874] CMD     linear.x=+0.332 angular.z=-0.052 
+[  161.940] CMD     linear.x=+0.308 angular.z=-0.052 
+[  162.073] CMD        ... previous command repeated x2
+[  162.073] CMD     linear.x=+0.284 angular.z=-0.052 
+[  162.139] CMD     linear.x=+0.284 angular.z=-0.155 
+[  162.273] CMD        ... previous command repeated x2
+[  162.273] CMD     linear.x=+0.261 angular.z=-0.155 
+[  162.406] CMD        ... previous command repeated x2
+[  162.406] CMD     linear.x=+0.450 angular.z=-0.052 
+[  162.473] CMD     linear.x=+0.450 angular.z=+0.052 
+[  162.606] CMD        ... previous command repeated x2
+[  162.606] CMD     linear.x=+0.450 angular.z=+0.000 
+[  162.672] CMD     linear.x=+0.426 angular.z=+0.000 
+[  162.739] CMD     linear.x=+0.450 angular.z=-0.052 
+[  162.806] CMD     linear.x=+0.450 angular.z=+0.000 
+[  163.006] CMD        ... previous command repeated x3
+[  163.006] CMD     linear.x=+0.450 angular.z=-0.052 
+[  163.073] CMD     linear.x=+0.450 angular.z=+0.000 
+[  163.206] CMD        ... previous command repeated x2
+[  163.206] CMD     linear.x=+0.450 angular.z=+0.052 
+[  163.273] CMD     linear.x=+0.426 angular.z=+0.000 
+[  163.339] CMD     linear.x=+0.450 angular.z=-0.052 
+[  163.406] CMD     linear.x=+0.450 angular.z=+0.052 
+[  163.472] CMD     linear.x=+0.450 angular.z=+0.000 
+[  163.539] CMD     linear.x=+0.450 angular.z=+0.052 
+[  163.606] CMD     linear.x=+0.426 angular.z=+0.052 
+[  163.672] CMD     linear.x=+0.450 angular.z=+0.000 
+[  163.739] CMD     linear.x=+0.450 angular.z=+0.052 
+[  163.806] CMD     linear.x=+0.450 angular.z=+0.000 
+[  163.873] CMD     linear.x=+0.426 angular.z=+0.000 
+[  163.940] CMD     linear.x=+0.450 angular.z=+0.052 
+[  164.006] CMD     linear.x=+0.450 angular.z=+0.000 
+[  164.072] CMD     linear.x=+0.450 angular.z=-0.052 
+[  164.139] CMD     linear.x=+0.450 angular.z=+0.000 
+[  164.206] CMD     linear.x=+0.426 angular.z=+0.000 
+[  164.273] CMD     linear.x=+0.450 angular.z=+0.052 
+[  164.339] CMD     linear.x=+0.426 angular.z=+0.000 
+[  164.406] CMD     linear.x=+0.450 angular.z=+0.052 
+[  164.606] CMD        ... previous command repeated x3
+[  164.606] CMD     linear.x=+0.450 angular.z=+0.000 
+[  164.673] CMD     linear.x=+0.450 angular.z=+0.052 
+[  164.872] CMD        ... previous command repeated x3
+[  164.872] CMD     linear.x=+0.450 angular.z=-0.052 
+[  164.940] CMD     linear.x=+0.450 angular.z=+0.052 
+[  165.006] CMD     linear.x=+0.426 angular.z=+0.052 
+[  165.073] CMD     linear.x=+0.450 angular.z=+0.000 
+[  165.139] CMD     linear.x=+0.450 angular.z=+0.052 
+[  165.273] CMD        ... previous command repeated x2
+[  165.273] CMD     linear.x=+0.426 angular.z=+0.000 
+[  165.339] CMD     linear.x=+0.450 angular.z=+0.000 
+[  165.606] CMD        ... previous command repeated x4
+[  165.606] CMD     linear.x=+0.426 angular.z=+0.000 
+[  165.673] CMD     linear.x=+0.450 angular.z=-0.052 
+[  165.740] CMD     linear.x=+0.450 angular.z=+0.052 
+[  165.806] CMD     linear.x=+0.450 angular.z=+0.000 
+[  165.939] CMD        ... previous command repeated x2
+[  165.939] CMD     linear.x=+0.450 angular.z=+0.052 
+[  166.006] CMD     linear.x=+0.450 angular.z=+0.000 
+[  166.072] CMD     linear.x=+0.450 angular.z=+0.052 
+[  166.139] CMD     linear.x=+0.450 angular.z=+0.000 
+[  166.206] CMD     linear.x=+0.426 angular.z=+0.000 
+[  166.272] CMD     linear.x=+0.450 angular.z=+0.000 
+[  166.339] CMD     linear.x=+0.450 angular.z=+0.052 
+[  166.406] CMD     linear.x=+0.450 angular.z=+0.000 
+[  166.672] CMD        ... previous command repeated x4
+[  166.672] CMD     linear.x=+0.426 angular.z=+0.000 
+[  166.739] CMD     linear.x=+0.450 angular.z=+0.000 
+[  166.872] CMD        ... previous command repeated x2
+[  166.872] CMD     linear.x=+0.450 angular.z=+0.052 
+[  166.939] CMD     linear.x=+0.450 angular.z=+0.000 
+[  167.006] CMD     linear.x=+0.426 angular.z=+0.000 
+[  167.072] CMD     linear.x=+0.450 angular.z=+0.000 
+[  167.139] CMD     linear.x=+0.426 angular.z=+0.000 
+[  167.206] CMD     linear.x=+0.450 angular.z=+0.000 
+[  167.272] CMD     linear.x=+0.426 angular.z=+0.000 
+[  167.339] CMD     linear.x=+0.450 angular.z=+0.000 
+[  167.606] CMD        ... previous command repeated x4
+[  167.606] CMD     linear.x=+0.426 angular.z=+0.000 
+[  167.672] CMD     linear.x=+0.450 angular.z=-0.052 
+[  167.739] CMD     linear.x=+0.450 angular.z=+0.000 
+[  167.806] CMD     linear.x=+0.450 angular.z=-0.052 
+[  167.872] CMD     linear.x=+0.450 angular.z=+0.000 
+[  167.939] CMD     linear.x=+0.450 angular.z=-0.052 
+[  168.072] CMD        ... previous command repeated x2
+[  168.072] CMD     linear.x=+0.426 angular.z=+0.000 
+[  168.135] CMD     linear.x=+0.450 angular.z=-0.052 
+[  168.202] CMD     linear.x=+0.450 angular.z=+0.000 
+[  168.269] CMD     linear.x=+0.426 angular.z=+0.000 
+[  168.335] CMD     linear.x=+0.403 angular.z=-0.052 
+[  168.403] CMD     linear.x=+0.379 angular.z=-0.052 
+[  168.469] CMD     linear.x=+0.355 angular.z=-0.052 
+[  168.534] CMD     linear.x=+0.308 angular.z=-0.052 
+[  168.601] CMD     linear.x=+0.308 angular.z=+0.000 
+[  168.668] CMD     linear.x=+0.308 angular.z=-0.052 
+[  168.734] CMD     linear.x=+0.261 angular.z=-0.052 
+[  168.800] CMD     linear.x=+0.284 angular.z=+0.000 
+[  168.866] CMD     linear.x=+0.237 angular.z=-0.052 
+[  168.933] CMD     linear.x=+0.261 angular.z=+0.000 
+[  169.067] CMD        ... previous command repeated x2
+[  169.067] CMD     linear.x=+0.237 angular.z=+0.000 
+[  169.133] CMD     linear.x=+0.237 angular.z=-0.155 
+[  169.200] CMD     linear.x=+0.237 angular.z=+0.000 
+[  169.266] CMD     linear.x=+0.213 angular.z=-0.155 
+[  169.333] CMD     linear.x=+0.213 angular.z=+0.052 
+[  169.400] CMD     linear.x=+0.189 angular.z=+0.000 
+[  169.466] CMD     linear.x=+0.142 angular.z=-0.052 
+[  169.533] CMD     linear.x=+0.142 angular.z=+0.000 
+[  169.600] CMD     linear.x=+0.166 angular.z=+0.000 
+[  169.667] CMD     linear.x=+0.166 angular.z=-0.155 
+[  169.733] CMD     linear.x=+0.118 angular.z=+0.000 
+[  169.800] CMD     linear.x=+0.118 angular.z=+0.052 
+[  169.866] CMD     linear.x=+0.142 angular.z=-0.052 
+[  169.933] CMD     linear.x=+0.142 angular.z=-0.155 
+[  170.000] CMD     linear.x=+0.095 angular.z=+0.000 
+[  170.064] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  170.086] NAV2    navigate_to_pose goal 1760b5d0: SUCCEEDED
+[  170.091] LOG     Arrived at waypoint 0, starting scan
+[  170.191] CMD     linear.x=+0.000 angular.z=+0.350 
+[  174.091] CMD        ... previous command repeated x39
+[  174.091] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  174.093] LOG     Scan at waypoint 0 finished (4.0s at 0.35 rad/s), no tag; advancing
+[  174.096] LOG     Sending Nav2 goal for waypoint 1: (-8.40, 0.00)
+[  174.096] NAV2    navigate_to_pose goal 2b09aa46: EXECUTING
+[  174.102] LOG     Nav2 accepted goal for waypoint 1
+[  174.120] CMD     linear.x=+0.142 angular.z=+1.500 
+[  174.187] CMD     linear.x=+0.379 angular.z=+1.500 
+[  174.254] CMD     linear.x=+0.308 angular.z=+1.500 
+[  174.321] CMD     linear.x=+0.284 angular.z=+1.500 
+[  174.387] CMD     linear.x=+0.308 angular.z=+1.500 
+[  174.454] CMD     linear.x=+0.284 angular.z=+1.500 
+[  174.521] CMD     linear.x=+0.379 angular.z=+1.500 
+[  174.587] CMD     linear.x=+0.403 angular.z=+1.500 
+[  174.654] CMD     linear.x=+0.426 angular.z=+1.500 
+[  174.721] CMD     linear.x=+0.332 angular.z=+1.500 
+[  174.787] CMD     linear.x=+0.403 angular.z=+1.500 
+[  174.854] CMD     linear.x=+0.450 angular.z=+1.500 
+[  174.987] CMD        ... previous command repeated x2
+[  174.987] CMD     linear.x=+0.426 angular.z=+1.500 
+[  175.054] CMD     linear.x=+0.450 angular.z=+1.190 
+[  175.187] CMD        ... previous command repeated x2
+[  175.187] CMD     linear.x=+0.426 angular.z=+0.879 
+[  175.253] CMD     linear.x=+0.450 angular.z=+0.879 
+[  175.387] CMD        ... previous command repeated x2
+[  175.387] CMD     linear.x=+0.450 angular.z=+0.776 
+[  175.453] CMD     linear.x=+0.450 angular.z=+0.672 
+[  175.720] CMD        ... previous command repeated x4
+[  175.720] CMD     linear.x=+0.450 angular.z=+0.569 
+[  175.853] CMD        ... previous command repeated x2
+[  175.853] CMD     linear.x=+0.450 angular.z=+0.466 
+[  176.120] CMD        ... previous command repeated x4
+[  176.120] CMD     linear.x=+0.426 angular.z=+0.362 
+[  176.186] CMD     linear.x=+0.450 angular.z=+0.155 
+[  176.453] CMD        ... previous command repeated x4
+[  176.453] CMD     linear.x=+0.426 angular.z=+0.155 
+[  176.519] CMD     linear.x=+0.450 angular.z=+0.155 
+[  176.653] CMD        ... previous command repeated x2
+[  176.653] CMD     linear.x=+0.450 angular.z=+0.052 
+[  176.787] CMD        ... previous command repeated x2
+[  176.787] CMD     linear.x=+0.426 angular.z=+0.052 
+[  176.853] CMD     linear.x=+0.450 angular.z=+0.052 
+[  176.920] CMD     linear.x=+0.426 angular.z=+0.052 
+[  176.986] CMD     linear.x=+0.450 angular.z=+0.052 
+[  177.253] CMD        ... previous command repeated x4
+[  177.253] CMD     linear.x=+0.450 angular.z=-0.155 
+[  177.320] CMD     linear.x=+0.450 angular.z=-0.052 
+[  177.386] CMD     linear.x=+0.426 angular.z=-0.052 
+[  177.453] CMD     linear.x=+0.450 angular.z=-0.052 
+[  177.520] CMD     linear.x=+0.450 angular.z=+0.000 
+[  177.653] CMD        ... previous command repeated x2
+[  177.653] CMD     linear.x=+0.450 angular.z=-0.052 
+[  177.786] CMD        ... previous command repeated x2
+[  177.786] CMD     linear.x=+0.450 angular.z=+0.000 
+[  177.853] CMD     linear.x=+0.426 angular.z=-0.052 
+[  177.920] CMD     linear.x=+0.450 angular.z=-0.052 
+[  177.986] CMD     linear.x=+0.450 angular.z=+0.000 
+[  178.120] CMD        ... previous command repeated x2
+[  178.120] CMD     linear.x=+0.450 angular.z=-0.052 
+[  178.186] CMD     linear.x=+0.426 angular.z=-0.052 
+[  178.253] CMD     linear.x=+0.450 angular.z=+0.052 
+[  178.386] CMD        ... previous command repeated x2
+[  178.386] CMD     linear.x=+0.450 angular.z=+0.000 
+[  178.451] CMD     linear.x=+0.450 angular.z=-0.052 
+[  178.518] CMD     linear.x=+0.450 angular.z=+0.000 
+[  178.651] CMD        ... previous command repeated x2
+[  178.651] CMD     linear.x=+0.426 angular.z=+0.000 
+[  178.718] CMD     linear.x=+0.450 angular.z=+0.000 
+[  178.785] CMD     linear.x=+0.450 angular.z=+0.052 
+[  178.851] CMD     linear.x=+0.426 angular.z=+0.052 
+[  178.918] CMD     linear.x=+0.450 angular.z=+0.052 
+[  178.985] CMD     linear.x=+0.426 angular.z=+0.052 
+[  179.043] CMD     linear.x=+0.450 angular.z=+0.155 
+[  179.310] CMD        ... previous command repeated x4
+[  179.310] CMD     linear.x=+0.450 angular.z=-0.052 
+[  179.443] CMD        ... previous command repeated x2
+[  179.443] CMD     linear.x=+0.450 angular.z=+0.052 
+[  179.510] CMD     linear.x=+0.450 angular.z=+0.000 
+[  179.643] CMD        ... previous command repeated x2
+[  179.643] CMD     linear.x=+0.426 angular.z=+0.052 
+[  179.710] CMD     linear.x=+0.450 angular.z=+0.155 
+[  179.777] CMD     linear.x=+0.426 angular.z=+0.052 
+[  179.843] CMD     linear.x=+0.450 angular.z=+0.155 
+[  179.977] CMD        ... previous command repeated x2
+[  179.977] CMD     linear.x=+0.450 angular.z=+0.052 
+[  180.110] CMD        ... previous command repeated x2
+[  180.110] CMD     linear.x=+0.426 angular.z=+0.052 
+[  180.177] CMD     linear.x=+0.450 angular.z=+0.155 
+[  180.310] CMD        ... previous command repeated x2
+[  180.310] CMD     linear.x=+0.426 angular.z=+0.052 
+[  180.377] CMD     linear.x=+0.450 angular.z=+0.052 
+[  180.443] CMD     linear.x=+0.426 angular.z=+0.052 
+[  180.510] CMD     linear.x=+0.450 angular.z=+0.052 
+[  180.643] CMD        ... previous command repeated x2
+[  180.643] CMD     linear.x=+0.426 angular.z=+0.052 
+[  180.710] CMD     linear.x=+0.450 angular.z=+0.052 
+[  180.777] CMD     linear.x=+0.426 angular.z=+0.052 
+[  180.843] CMD     linear.x=+0.450 angular.z=+0.155 
+[  180.911] CMD     linear.x=+0.426 angular.z=+0.155 
+[  180.977] CMD     linear.x=+0.450 angular.z=+0.155 
+[  181.310] CMD        ... previous command repeated x5
+[  181.310] CMD     linear.x=+0.450 angular.z=+0.000 
+[  181.377] CMD     linear.x=+0.450 angular.z=+0.052 
+[  181.443] CMD     linear.x=+0.426 angular.z=+0.052 
+[  181.510] CMD     linear.x=+0.450 angular.z=+0.052 
+[  181.577] CMD     linear.x=+0.426 angular.z=+0.052 
+[  181.643] CMD     linear.x=+0.450 angular.z=+0.052 
+[  181.907] CMD        ... previous command repeated x4
+[  181.907] CMD     linear.x=+0.426 angular.z=+0.052 
+[  181.973] CMD     linear.x=+0.450 angular.z=+0.000 
+[  182.040] CMD     linear.x=+0.426 angular.z=+0.000 
+[  182.106] CMD     linear.x=+0.450 angular.z=+0.000 
+[  182.240] CMD        ... previous command repeated x2
+[  182.240] CMD     linear.x=+0.450 angular.z=+0.155 
+[  182.507] CMD        ... previous command repeated x4
+[  182.507] CMD     linear.x=+0.426 angular.z=+0.155 
+[  182.573] CMD     linear.x=+0.450 angular.z=+0.155 
+[  182.640] CMD     linear.x=+0.403 angular.z=+0.155 
+[  182.706] CMD     linear.x=+0.426 angular.z=+0.052 
+[  182.773] CMD     linear.x=+0.403 angular.z=+0.052 
+[  182.840] CMD     linear.x=+0.379 angular.z=+0.052 
+[  182.906] CMD     linear.x=+0.355 angular.z=+0.052 
+[  182.973] CMD     linear.x=+0.332 angular.z=+0.052 
+[  183.107] CMD        ... previous command repeated x2
+[  183.107] CMD     linear.x=+0.308 angular.z=+0.052 
+[  183.173] CMD     linear.x=+0.284 angular.z=+0.052 
+[  183.240] CMD     linear.x=+0.332 angular.z=+0.052 
+[  183.307] CMD     linear.x=+0.261 angular.z=+0.052 
+[  183.440] CMD        ... previous command repeated x2
+[  183.440] CMD     linear.x=+0.284 angular.z=+0.052 
+[  183.507] CMD     linear.x=+0.237 angular.z=+0.052 
+[  183.573] CMD     linear.x=+0.261 angular.z=+0.052 
+[  183.707] CMD        ... previous command repeated x2
+[  183.707] CMD     linear.x=+0.237 angular.z=+0.052 
+[  183.840] CMD        ... previous command repeated x2
+[  183.840] CMD     linear.x=+0.213 angular.z=+0.052 
+[  183.907] CMD     linear.x=+0.189 angular.z=+0.052 
+[  184.107] CMD        ... previous command repeated x3
+[  184.107] CMD     linear.x=+0.166 angular.z=+0.052 
+[  184.306] CMD        ... previous command repeated x3
+[  184.306] CMD     linear.x=+0.142 angular.z=+0.052 
+[  184.374] CMD     linear.x=+0.000 angular.z=+1.500 
+[  184.974] CMD        ... previous command repeated x9
+[  184.974] CMD     linear.x=+0.000 angular.z=+1.397 
+[  185.094] CMD        ... previous command repeated x2
+[  185.094] CMD     linear.x=+0.000 angular.z=+1.293 
+[  185.227] CMD        ... previous command repeated x2
+[  185.227] CMD     linear.x=+0.000 angular.z=+1.190 
+[  185.361] CMD        ... previous command repeated x2
+[  185.361] CMD     linear.x=+0.000 angular.z=+1.086 
+[  185.494] CMD        ... previous command repeated x2
+[  185.494] CMD     linear.x=+0.000 angular.z=+0.983 
+[  185.694] CMD        ... previous command repeated x3
+[  185.694] CMD     linear.x=+0.000 angular.z=+0.879 
+[  185.827] CMD        ... previous command repeated x2
+[  185.827] CMD     linear.x=+0.000 angular.z=+0.776 
+[  186.027] CMD        ... previous command repeated x3
+[  186.027] CMD     linear.x=+0.000 angular.z=+0.672 
+[  186.227] CMD        ... previous command repeated x3
+[  186.227] CMD     linear.x=+0.000 angular.z=+0.569 
+[  186.561] CMD        ... previous command repeated x5
+[  186.561] CMD     linear.x=+0.000 angular.z=+0.466 
+[  186.827] CMD        ... previous command repeated x4
+[  186.827] CMD     linear.x=+0.000 angular.z=+0.362 
+[  187.361] CMD        ... previous command repeated x8
+[  187.361] CMD     linear.x=+0.000 angular.z=+0.259 
+[  187.961] CMD        ... previous command repeated x9
+[  187.961] CMD     linear.x=+0.000 angular.z=+0.155 
+[  188.091] CMD        ... previous command repeated x2
+[  188.091] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  188.120] NAV2    navigate_to_pose goal 2b09aa46: SUCCEEDED
+[  188.122] LOG     Arrived at waypoint 1, starting scan
+[  188.222] CMD     linear.x=+0.000 angular.z=+0.350 
+[  192.122] CMD        ... previous command repeated x39
+[  192.122] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  192.123] LOG     Scan at waypoint 1 finished (4.0s at 0.35 rad/s), no tag; advancing
+[  192.185] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  192.186] LOG     Search 2 result: found=False tag_id=0 message="Route exhausted without finding a tag"

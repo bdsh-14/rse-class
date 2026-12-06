@@ -81,6 +81,8 @@ class SearchCoordinator(Node):
         self.found_location: Optional[PointStamped] = None
         self._pending_result = None           # set when we decide the outcome
         self._decide_lock = threading.Lock()  # one decision per search (callbacks are reentrant)
+        self._retry_lock = threading.Lock()
+        self._retry_queue: List[PoseStamped] = []   # fresh detections waiting for TF
 
         # --- TF ---
         self.tf_buffer = Buffer(node=self)
@@ -124,6 +126,8 @@ class SearchCoordinator(Node):
             1.0 / self.cmd_vel_rate, self._scan_tick,
             callback_group=self._cb_group)
         self._scan_timer.cancel()          # only runs while SCANNING
+        self._retry_timer = self.create_timer(
+            0.05, self._retry_detections, callback_group=self._cb_group)
 
         self.get_logger().info('SearchCoordinator ready on /search_for_tag')
 
@@ -161,6 +165,8 @@ class SearchCoordinator(Node):
         self.found_location = None
         self._pending_result = None
         self._visited = set()
+        with self._retry_lock:
+            self._retry_queue = []
         self.phase = Phase.IDLE
 
         self.get_logger().info(
@@ -409,6 +415,10 @@ class SearchCoordinator(Node):
     # ------------------------------------------------------------------
     # Detection / AprilTag
     # ------------------------------------------------------------------
+    def _detection_age(self, msg: PoseStamped) -> float:
+        now = self.get_clock().now()
+        return (now - Time.from_msg(msg.header.stamp)).nanoseconds / 1e9
+
     def _on_detection(self, msg: PoseStamped):
         if self.phase not in (Phase.NAVIGATING, Phase.SCANNING):
             return
@@ -416,20 +426,48 @@ class SearchCoordinator(Node):
             return
 
         # Freshness check
-        now = self.get_clock().now()
-        stamp = Time.from_msg(msg.header.stamp)
-        age = (now - stamp).nanoseconds / 1e9
+        age = self._detection_age(msg)
         if age < 0.0 or age > self.max_detection_age:
             return
         if not msg.header.frame_id:
             return
 
-        # Transform into map at the observation time
+        if not self._try_accept(msg):
+            # The detection usually arrives a few ms before the robot TF for
+            # the same image stamp ("extrapolation into the future"). Keep it
+            # and retry from _retry_detections while it is still fresh,
+            # instead of dropping almost every observation.
+            with self._retry_lock:
+                self._retry_queue.append(msg)
+                del self._retry_queue[:-10]          # keep only the newest few
+
+    def _retry_detections(self):
+        with self._retry_lock:
+            queue, self._retry_queue = self._retry_queue, []
+        if not queue or self.phase not in (Phase.NAVIGATING, Phase.SCANNING) \
+                or self._pending_result is not None:
+            return
+        keep = []
+        for msg in queue:
+            if self._detection_age(msg) > self.max_detection_age:
+                continue                              # too old now: drop
+            if self._try_accept(msg):
+                return
+            keep.append(msg)
+        with self._retry_lock:
+            self._retry_queue = keep + self._retry_queue
+
+    def _try_accept(self, msg: PoseStamped) -> bool:
+        """Transform at the observation time; on success, end the search.
+
+        Returns False only when TF is not available (yet) for this stamp.
+        """
+        age = self._detection_age(msg)
         try:
             map_pose = self.tf_buffer.transform(
                 msg, 'map', timeout=Duration(seconds=0.0))
         except TransformException:
-            return
+            return False
 
         # Extract a tag ID if the frame looks like tag_0 / tag36h11:0 etc.
         tag_id = self._parse_tag_id(msg.header.frame_id)
@@ -442,7 +480,7 @@ class SearchCoordinator(Node):
             # have decided the search while we were transforming.
             if self.phase not in (Phase.NAVIGATING, Phase.SCANNING) or \
                     self._pending_result is not None:
-                return
+                return True                           # already decided; nothing to retry
             found_during = self.phase
             self.phase = Phase.STOPPING
 
@@ -465,6 +503,7 @@ class SearchCoordinator(Node):
 
         # Stop whatever is moving, then finish
         self._stop_and_finish_found()
+        return True
 
     def _parse_tag_id(self, frame_id: str) -> Optional[int]:
         # Common patterns: "tag_0", "tag36h11:0", "tag36h11_0"

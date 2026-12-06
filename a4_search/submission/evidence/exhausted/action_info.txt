@@ -1,0 +1,17 @@
+$ ros2 action info /search_for_tag
+Action: /search_for_tag
+Action clients: 0
+Action servers: 1
+    /search_coordinator
+
+$ ros2 action info /navigate_to_pose
+Action: /navigate_to_pose
+Action clients: 6
+    /search_coordinator
+    /bt_navigator
+    /rviz2
+    /rviz_navigation_dialog_action_client
+    /rviz2
+    /rviz2
+Action servers: 1
+    /bt_navigator

@@ -1,0 +1,8 @@
+# Found run: reach + scan waypoint 0 (tag not visible from the west hall:
+# hall walls block the line of sight), then drive into the conference room,
+# where the tag on the east wall (3.39, 3.8, z=1.0) comes into view.
+frame_id: map
+waypoints:
+  - {name: west_hall_mid, x: -4.5, y: 0.0, yaw: 0.0}
+  - {name: conference,    x:  0.0, y: 2.6, yaw: 0.0}
+  - {name: east_office,   x:  8.2, y: -2.7, yaw: 0.0}

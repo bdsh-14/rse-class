@@ -1,0 +1,7 @@
+# Route-exhausted run: two west-hall waypoints; the tag is never in line of
+# sight (north hall wall blocks the conference room), so both scans run to
+# completion and the search ends with found=false.
+frame_id: map
+waypoints:
+  - {name: west_hall_mid, x: -4.5, y: 0.0, yaw: 0.0}
+  - {name: start_pad,     x: -8.4, y: 0.0, yaw: 0.0}

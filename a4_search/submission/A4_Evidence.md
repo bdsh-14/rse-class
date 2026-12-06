@@ -69,8 +69,14 @@ not in `map`, or if a search is already running.
      any other phase are ignored.
   2. Its age, `now − header.stamp`, is between 0 and `max_detection_age` (sim time).
   3. Its header has a `frame_id`.
-  4. It can be transformed into `map` at its own stamp. A detection whose
-     camera pose is unknown is discarded.
+  4. It can be transformed into `map` at its own stamp, so the map position
+     uses where the camera was when the image was taken. The detection
+     usually arrives a few milliseconds before the robot's TF for that same
+     stamp. A detection that fails only for that reason is held and retried
+     at 20 Hz until it transforms or becomes older than `max_detection_age`;
+     then it is dropped. Rejecting these at once would throw away most
+     detections. In testing, about 40% transformed on arrival and 100% within
+     0.1 s.
 
 ## Configuration (`search.launch.py`)
 
@@ -223,27 +229,188 @@ before the goal), `ros2 action info`, and a single sim-time timeline. The
 timeline merges the coordinator log, the child Nav2 goal statuses and
 `/cmd_vel`.
 
+In the timeline excerpts, `[t]` is simulation time in seconds. `CMD` lines are
+`/cmd_vel`. A run of identical commands is collapsed into one line,
+`... repeated xN`. Nav2's own driving commands during navigation are left out
+of the excerpts; they are in full in `timeline.txt`.
+
 ### Found run — `evidence/found/`
 
-<!-- FILL: paste excerpts after running capture_run.sh found found_route.yaml -->
+**Route:** `found_route.yaml`, sent with:
+```bash
+ros2 action send_goal --feedback /search_for_tag a4_interfaces/action/SearchForTag \
+  "$(ros2 run a4_search route_goal found_route.yaml)"
+```
+**Waypoint 0 is reached and scanned before discovery.** The robot turns at
+0.35 rad/s for 4.0 s, about 40 commands at 10 Hz, then stops. There is no tag
+in view, so it moves on:
+```
+[   87.943] LOG     Search 1 started with 3 waypoints
+[   87.945] LOG     Sending Nav2 goal for waypoint 0: (-4.50, 0.00)
+[   87.949] LOG     Nav2 accepted goal for waypoint 0
+[   97.424] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[   97.447] NAV2    navigate_to_pose goal ea8737b1: SUCCEEDED
+[   97.449] LOG     Arrived at waypoint 0, starting scan
+[   97.549] CMD     linear.x=+0.000 angular.z=+0.350
+[  101.449] CMD        ... previous command repeated x39
+[  101.449] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  101.452] LOG     Scan at waypoint 0 finished (4.0s at 0.35 rad/s), no tag; advancing
+[  101.454] LOG     Sending Nav2 goal for waypoint 1: (0.00, 2.60)
+[  101.455] NAV2    navigate_to_pose goal 96fcedc0: EXECUTING
+[  101.459] LOG     Nav2 accepted goal for waypoint 1
+```
 
-* Route: `found_route.yaml` (above).
-* Waypoint 0 reached and scanned, no tag: *(timeline excerpt)*
-* Discovery, with the phase in which it happened: *(timeline excerpt)*
-* If found while **navigating**: child goal `CANCELING → CANCELED` after the
-  cancel request. If found while **scanning**: the final `CMD ... ZERO`.
-  *(timeline excerpt)*
-* Search feedback and action result: *(goal.txt excerpt)*
-* Matching `/a4/tag_pose`: *(tag_pose.txt)*. Its position equals
-  `result.tag_location`.
-* RViz screenshot: `evidence/found/rviz.png`
+**Discovery while navigating to waypoint 1.** After the cancel request, the
+child Nav2 goal goes from CANCELING to CANCELED. Only then is the result
+returned:
+```
+[  111.008] CMD     linear.x=+0.450 angular.z=+0.466          <- Nav2 still driving
+[  111.034] LOG     Valid tag observation (id=0, age=0.02s) during navigating at waypoint 1; map position (2.95, 4.14, 0.85)
+[  111.034] TAGPOSE frame=map stamp=111.012000000 x=2.951 y=4.143 z=0.847
+[  111.034] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  111.035] LOG     Published zero /cmd_vel after discovery
+[  111.036] LOG     Canceling active Nav2 goal (waypoint 1) after discovery
+[  111.036] NAV2    navigate_to_pose goal 96fcedc0: CANCELING
+[  111.060] NAV2    navigate_to_pose goal 96fcedc0: CANCELED
+[  111.063] LOG     Child Nav2 goal (waypoint 1) ended with status CANCELED after the search was decided; ignoring it (phase=stopping)
+[  111.071] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  111.176] CMD        ... previous command repeated x2
+[  111.176] LOG     Search 1 result: found=True tag_id=0 message="Found tag 0"
+```
+
+**Search feedback** (`goal.txt`): 116 feedback messages at 5 Hz, in this order:
+
+| `current_waypoint_index` | `phase` | messages |
+|---|---|---|
+| 0 | navigating | 48 |
+| 0 | scanning | 20 (= 4.0 s) |
+| 1 | navigating | 48 → tag found |
+
+**Action result** (`goal.txt`):
+```
+Result:
+    found: true
+tag_id: 0
+tag_location:
+  header:
+    stamp:
+      sec: 111
+      nanosec: 12000000
+    frame_id: map
+  point:
+    x: 2.950807599440189
+    y: 4.142993284784719
+    z: 0.8467428578807945
+message: Found tag 0
+
+Goal finished with status: SUCCEEDED
+```
+
+**Matching `/a4/tag_pose`** (`tag_pose.txt`). The echo was started before the
+goal was sent. The stamp and position match `result.tag_location` exactly:
+```
+header:
+  stamp:
+    sec: 111
+    nanosec: 12000000
+  frame_id: map
+pose:
+  position:
+    x: 2.950807599440189
+    y: 4.142993284784719
+    z: 0.8467428578807945
+  orientation:
+    x: -0.4806586387742762
+    y: -0.518892917904239
+    z: 0.5173864501602982
+    w: 0.4816935477157747
+```
+In the world file the tag is at (3.39, 3.80, 1.00). The estimate is off by
+about 0.6 m. It comes from a single detection, taken while the robot was
+turning at about 0.47 rad/s, about 3.5 m from the tag and at a steep angle.
+Small errors in where the robot thinks it is, and in the timing, add up over
+that distance.
+
+**Action servers and clients** (`action_info.txt`):
+```
+$ ros2 action info /search_for_tag
+Action: /search_for_tag
+Action clients: 0
+Action servers: 1
+    /search_coordinator
+
+$ ros2 action info /navigate_to_pose
+Action: /navigate_to_pose
+Action clients: 6
+    /search_coordinator
+    /bt_navigator
+    /rviz2
+    /rviz_navigation_dialog_action_client
+    /rviz2
+    /rviz2
+Action servers: 1
+    /bt_navigator
+```
+
+**RViz:** `evidence/found/rviz.png` shows the green tag marker at the wall,
+waypoint 0 gray (reached and scanned), waypoint 1 white (the search ended
+while driving to it), and waypoint 2 white (not reached).
 
 ### Route-exhausted run — `evidence/exhausted/`
 
-<!-- FILL: paste excerpts after running capture_run.sh exhausted exhausted_route.yaml -->
+**Route:** `exhausted_route.yaml`, two waypoints, neither with a line of sight
+to the tag:
+```bash
+ros2 action send_goal --feedback /search_for_tag a4_interfaces/action/SearchForTag \
+  "$(ros2 run a4_search route_goal exhausted_route.yaml)"
+```
 
-* Route: `exhausted_route.yaml` (two waypoints).
-* Dwell at waypoint 0, then advance: *(timeline excerpt)*
-* Dwell at waypoint 1, then the final result: *(timeline excerpt)*
-* Action result: `found: false`, `message: Route exhausted without finding a
-  tag`, status SUCCEEDED (not a navigation failure).
+**Dwell at waypoint 0, then advance:**
+```
+[  170.091] LOG     Arrived at waypoint 0, starting scan
+[  170.191] CMD     linear.x=+0.000 angular.z=+0.350
+[  174.091] CMD        ... previous command repeated x39
+[  174.091] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  174.093] LOG     Scan at waypoint 0 finished (4.0s at 0.35 rad/s), no tag; advancing
+[  174.096] LOG     Sending Nav2 goal for waypoint 1: (-8.40, 0.00)
+[  174.096] NAV2    navigate_to_pose goal 2b09aa46: EXECUTING
+[  174.102] LOG     Nav2 accepted goal for waypoint 1
+```
+
+**Dwell at waypoint 1, then the final result.** The last waypoint gets its
+full scan before the search reports that the route is exhausted:
+```
+[  188.120] NAV2    navigate_to_pose goal 2b09aa46: SUCCEEDED
+[  188.122] LOG     Arrived at waypoint 1, starting scan
+[  188.222] CMD     linear.x=+0.000 angular.z=+0.350
+[  192.122] CMD        ... previous command repeated x39
+[  192.122] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  192.123] LOG     Scan at waypoint 1 finished (4.0s at 0.35 rad/s), no tag; advancing
+[  192.185] CMD     linear.x=+0.000 angular.z=+0.000 ZERO
+[  192.186] LOG     Search 2 result: found=False tag_id=0 message="Route exhausted without finding a tag"
+```
+
+**Search feedback:** 159 messages, in this order: waypoint 0 navigating (49),
+waypoint 0 scanning (20), waypoint 1 navigating (70), waypoint 1 scanning (20).
+
+**Action result:** status SUCCEEDED, not ABORTED. Both Nav2 goals ended
+SUCCEEDED, so this is route exhaustion, not a navigation failure.
+`tag_pose.txt` is empty because nothing was published.
+```
+Result:
+    found: false
+tag_id: 0
+tag_location:
+  header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: ''
+  point:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+message: Route exhausted without finding a tag
+
+Goal finished with status: SUCCEEDED
+```

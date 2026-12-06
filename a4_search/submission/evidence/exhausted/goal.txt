@@ -1,0 +1,689 @@
+$ ros2 action send_goal --feedback /search_for_tag a4_interfaces/action/SearchForTag "{waypoints: [{header: {frame_id: map}, pose: {position: {x: -4.5, y: 0.0, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: 0.000000, w: 1.000000}}}, {header: {frame_id: map}, pose: {position: {x: -8.4, y: 0.0, z: 0.0}, orientation: {x: 0.0, y: 0.0, z: 0.000000, w: 1.000000}}}]}"
+Waiting for an action server to become available...
+Sending goal:
+     waypoints:
+- header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: map
+  pose:
+    position:
+      x: -4.5
+      y: 0.0
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+- header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: map
+  pose:
+    position:
+      x: -8.4
+      y: 0.0
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+
+Goal accepted with ID: 89ed87a8f0fd41bda229f86726a3211b
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 0
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: navigating
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Feedback:
+    current_waypoint_index: 1
+phase: scanning
+
+Result:
+    found: false
+tag_id: 0
+tag_location:
+  header:
+    stamp:
+      sec: 0
+      nanosec: 0
+    frame_id: ''
+  point:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+message: Route exhausted without finding a tag
+
+Goal finished with status: SUCCEEDED
